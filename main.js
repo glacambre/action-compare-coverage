@@ -64,10 +64,6 @@ async function main() {
     owner,
     repo
   });
-  if (all_artifacts.data.total_count < 1) {
-    throw new Error("No artifacts found!");
-  }
-
   const baseline_artifact = all_artifacts.data.artifacts.find((x) => x.name === baseline);
   let master_coverage = {};
   let master_total = 0;
