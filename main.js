@@ -131,6 +131,16 @@ async function main() {
       title = 'Coverage is decreasing';
   }
 
+  await core.summary.addHeading(title).addEOL().addRaw(summary, true).write();
+
+  if (pull_request.head.repo.full_name !== pull_request.base.repo.full_name) {
+    // Fork PRs get a read-only token, so we can't create a check run.
+    if (conclusion === 'failure') {
+      core.setFailed(title);
+    }
+    return;
+  }
+
   const check_run = await octokit.request('POST /repos/{owner}/{repo}/check-runs', {
     owner,
     repo,
